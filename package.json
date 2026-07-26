@@ -1,0 +1,11 @@
+{
+  "name": "sahayakai-root",
+  "version": "1.0.0",
+  "description": "SahayakAI Root Package to launch both frontend and backend concurrently",
+  "private": true,
+  "scripts": {
+    "dev": "npx concurrently \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev"
+  }
+}

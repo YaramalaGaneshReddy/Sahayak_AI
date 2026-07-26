@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+body {
+  background-color: #FAF8F5;
+  color: #1F2937;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.glass-panel, .glass-panel-eco {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #EAE5DC;
+}
+
+.glass-card, .glass-card-eco {
+  background: #FFFFFF;
+  border: 1px solid #E5E0D8;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s ease-in-out;
+}
+
+.glass-card:hover, .glass-card-eco:hover {
+  border-color: rgba(200, 75, 38, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -8px rgba(200, 75, 38, 0.1);
+}
+
+.badge-green-pill {
+  background-color: #E6F4EA;
+  color: #166534;
+  font-weight: 600;
+}
