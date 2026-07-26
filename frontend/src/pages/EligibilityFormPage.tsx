@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import { UserCheck, ArrowRight, ArrowLeft, CheckCircle, Sparkles } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 const INDIAN_STATES = [
   "All", "Uttar Pradesh", "Bihar", "Madhya Pradesh", "Rajasthan", "Maharashtra",
@@ -46,7 +47,7 @@ export const EligibilityFormPage: React.FC = () => {
     setError(null);
 
     try {
-      const response = await axios.post('http://localhost:5000/api/eligibility/check', formData);
+      const response = await axios.post(`${API_BASE_URL}/eligibility/check`, formData);
       navigate('/results', { state: { results: response.data, userQuery: formData } });
     } catch (err: any) {
       setError(err?.response?.data?.error || 'Failed to process eligibility check. Please make sure backend is running.');

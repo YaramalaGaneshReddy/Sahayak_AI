@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
 import { Sparkles } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 export const RegisterPage: React.FC = () => {
   const [name, setName] = useState('');
@@ -21,7 +22,7 @@ export const RegisterPage: React.FC = () => {
     setError(null);
 
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/register', { name, email, password });
+      const res = await axios.post(`${API_BASE_URL}/auth/register`, { name, email, password });
       login(res.data.token, res.data.user);
       navigate('/');
     } catch (err: any) {
@@ -47,7 +48,7 @@ export const RegisterPage: React.FC = () => {
     const fallbackToken = 'google_jwt_token_' + Date.now();
 
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/google', {
+      const res = await axios.post(`${API_BASE_URL}/auth/google`, {
         name: userName,
         email: userEmail,
         googleId: 'google_oauth_id_' + Date.now()

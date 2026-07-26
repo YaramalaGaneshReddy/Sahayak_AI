@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
 import { Bookmark, ArrowRight, Trash2 } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 export const SavedSchemesPage: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -14,7 +15,7 @@ export const SavedSchemesPage: React.FC = () => {
   const fetchSavedSchemes = async () => {
     try {
       setLoading(true);
-      const res = await axios.get('http://localhost:5000/api/schemes/saved', {
+      const res = await axios.get(`${API_BASE_URL}/schemes/saved`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setSavedSchemes(res.data.savedSchemes || []);
@@ -32,7 +33,7 @@ export const SavedSchemesPage: React.FC = () => {
   const handleRemove = async (schemeDbId: string) => {
     try {
       await axios.post(
-        'http://localhost:5000/api/schemes/saved',
+        `${API_BASE_URL}/schemes/saved`,
         { schemeId: schemeDbId },
         { headers: { Authorization: `Bearer ${token}` } }
       );

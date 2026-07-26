@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import { Send, Bot, User, BookOpen, RefreshCw, X, Sparkles } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 interface ChatMessage {
   id: string;
@@ -63,7 +64,7 @@ export const ChatPage: React.FC = () => {
 
     try {
       const lang = i18n.language;
-      const response = await axios.post('http://localhost:5000/api/chat', {
+      const response = await axios.post(`${API_BASE_URL}/chat`, {
         question: userText,
         language: lang
       });

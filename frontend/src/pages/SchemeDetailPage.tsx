@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import { ArrowLeft, CheckCircle2, FileText, ExternalLink, Sparkles, ShieldCheck, UserCheck } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 export const SchemeDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -23,7 +24,7 @@ export const SchemeDetailPage: React.FC = () => {
       try {
         setLoading(true);
         setError(null);
-        const response = await axios.get(`http://localhost:5000/api/schemes/${id}`);
+        const response = await axios.get(`${API_BASE_URL}/schemes/${id}`);
         if (response.data && response.data.scheme) {
           setScheme(response.data.scheme);
         } else {

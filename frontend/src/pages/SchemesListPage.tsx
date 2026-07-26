@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import { Search, ArrowRight, Sparkles } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 const STATIC_SCHEMES = [
   {
@@ -162,7 +163,7 @@ export const SchemesListPage: React.FC = () => {
   const fetchSchemes = async () => {
     let sourceData = STATIC_SCHEMES;
     try {
-      const res = await axios.get('http://localhost:5000/api/schemes', { timeout: 2000 });
+      const res = await axios.get(`${API_BASE_URL}/schemes`, { timeout: 2000 });
       if (res.data?.schemes?.length > 0) {
         sourceData = res.data.schemes;
       }

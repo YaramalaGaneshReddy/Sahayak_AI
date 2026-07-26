@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
 import { CheckCircle2, AlertTriangle, ArrowRight, Bookmark, Sparkles } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 const STATIC_SCHEMES_FULL = [
   {
@@ -177,7 +178,7 @@ export const ResultsPage: React.FC = () => {
     }
     try {
       const res = await axios.post(
-        'http://localhost:5000/api/schemes/saved',
+        `${API_BASE_URL}/schemes/saved`,
         { schemeId: schemeDbId },
         { headers: { Authorization: `Bearer ${token}` } }
       );
