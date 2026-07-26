@@ -31,14 +31,15 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+import Scheme from './models/Scheme';
+import fs from 'fs';
+import path from 'path';
+
 async function checkAndAutoSeed() {
   try {
-    const Scheme = (await import('./models/Scheme')).default;
     const count = await Scheme.countDocuments();
     if (count === 0) {
       console.log('🌱 Database is empty! Auto-seeding initial 15 Indian schemes...');
-      const fs = await import('fs');
-      const path = await import('path');
       const seedDataPath = path.join(__dirname, 'scripts', 'seedData.json');
       if (fs.existsSync(seedDataPath)) {
         const raw = fs.readFileSync(seedDataPath, 'utf-8');

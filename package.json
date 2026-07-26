@@ -1,12 +1,14 @@
 {
   "name": "sahayakai-root",
   "version": "1.0.0",
-  "description": "SahayakAI Root Package to launch both frontend and backend concurrently",
+  "description": "SahayakAI Root Package",
   "private": true,
   "scripts": {
     "dev": "npx concurrently \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
     "dev:backend": "npm --prefix backend run dev",
-    "dev:frontend": "npm --prefix frontend run dev"
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "cd backend && npm install && npm run build && cd ../frontend && npm install && npm run build",
+    "vercel-build": "cd backend && npm install && npm run build && cd ../frontend && npm install && npm run build"
   },
   "dependencies": {
     "@google/generative-ai": "^0.21.0",
