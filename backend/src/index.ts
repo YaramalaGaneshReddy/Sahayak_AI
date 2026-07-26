@@ -54,10 +54,12 @@ async function checkAndAutoSeed() {
   }
 }
 
-// Start HTTP server immediately so API requests respond even if MongoDB is offline
-app.listen(PORT, () => {
-  console.log(`🚀 SahayakAI Backend API running on http://localhost:${PORT}`);
-});
+// Start HTTP server locally if not on Vercel
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🚀 SahayakAI Backend API running on http://localhost:${PORT}`);
+  });
+}
 
 // Attempt MongoDB Connection asynchronously
 mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 3000 })
@@ -68,3 +70,5 @@ mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 3000 })
   .catch((err) => {
     console.warn('⚠️ Could not connect to local MongoDB (127.0.0.1:27017). Running in standalone mode with memory seed fallback.');
   });
+
+export default app;
